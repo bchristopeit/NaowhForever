@@ -177,9 +177,10 @@ Core/Options/PaletteSection.lua   the fold on the Settings page
   so the windows follow EllesmereUI's Background Style and its "Third-Party Addons" switch, where it shows as Naowh Forever.
   EllesmereUI dispatches a skin registered after login at once.
 - A window is skinned when its addon loads (most are load-on-demand), when `ShowUIPanel` opens it, and once when the box is
-  turned on. There is no polling: a name that never exists only costs a table lookup per addon load. Inside a window, buttons
-  with text at least `MIN_BUTTON_WIDTH` wide get EllesmereUI's button skin and edit boxes its edit box skin; arrows and icon
-  buttons keep their art.
+  turned on. There is no polling: a name that never exists only costs a table lookup per addon load. Inside a window,
+  Blizzard's panel buttons (`Left`, `Middle` and `Right` art, no `TabTextures`) get EllesmereUI's button skin and edit
+  boxes its edit box skin. Tabs, list rows (quest log titles, skill lines), arrows and icon buttons keep their art: a text
+  and width test also caught the rows.
 - EllesmereUI cannot take a skin off a window, so turning More Windows off stops new windows from being skinned and a
   `/reload` takes it off the ones already skinned. The windows EllesmereUI skins itself are not in `WINDOWS`: each name was
   checked against EllesmereUI's files, so no window gets two skins. BetterFriendlist has its own EllesmereUI skin and is left

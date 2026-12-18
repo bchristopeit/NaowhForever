@@ -232,15 +232,17 @@ do
     s.Run()
     Check(w.cardBg.alpha == 0 and fill.shown, "showing the window sweeps it again")
 
+    w.book.BookBGLeft:SetAlpha(0.2)
     E.ChooseCleanArt(false)
-    Check(w.book.BookBGLeft.alpha == 0.1 and w.backdrop.alpha == 0.5 and w.pageBg.alpha == 1, "off: the art comes back as it was")
+    Check(w.book.BookBGLeft.alpha == 0.2 and w.backdrop.alpha == 0.5 and w.pageBg.alpha == 1,
+        "off: the art comes back as its owner last set it")
     Check(not fill.shown and not w.page.made[1].shown, "and the panels and lines go")
     w.pageBg:SetAlpha(0.7)
     Check(w.pageBg.alpha == 0.7, "and nothing holds it any more")
     E.ChooseCleanArt(true)
     Check(w.pageBg.alpha == 0 and fill.shown, "on again")
     E.RestoreOriginal()
-    Check(w.pageBg.alpha == 0.7 and w.book.BookBGLeft.alpha == 0.1 and not fill.shown, "restore gives the art back too")
+    Check(w.pageBg.alpha == 0.7 and w.book.BookBGLeft.alpha == 0.2 and not fill.shown, "restore gives the art back too")
     Check(#s.reported == 0, "no errors")
 end
 
@@ -265,11 +267,14 @@ do
     }
     local guild = Frame("GuildControlUI")
     local newRank = Child(guild, Frame())
-    newRank.kind = "Button"
-    newRank.GetFontString = function() return { GetText = function() return "New Rank" end } end
+    newRank.kind, newRank.Left, newRank.Middle, newRank.Right = "Button", {}, {}, {}
     local arrow = Child(guild, Frame())
-    arrow.kind, arrow.width = "Button", 20
-    arrow.GetFontString = function() return nil end
+    arrow.kind = "Button"
+    local row = Child(guild, Frame())
+    row.kind = "Button"
+    row.GetFontString = function() return { GetText = function() return "A quest" end } end
+    local tab = Child(guild, Frame())
+    tab.kind, tab.Left, tab.Middle, tab.Right, tab.TabTextures = "Button", {}, {}, {}, {}
     local rankName = Child(guild, Frame())
     rankName.kind = "EditBox"
     s.env.GuildControlUI = guild
@@ -277,7 +282,8 @@ do
     Check(#s.skins == 1 and s.skins[1].name == "NaowhForever", "registers one skin with EllesmereUI")
     s.skins[1].fn(S)
     Check(shelled[1] == "GuildControlUI", "a listed window is skinned")
-    Check(#buttons == 1 and buttons[1] == newRank and #edits == 1, "its text buttons and edit boxes, not its arrows")
+    Check(#buttons == 1 and buttons[1] == newRank and #edits == 1,
+        "its panel buttons and edit boxes, not its arrows, list rows or tabs")
     s.E.UpdateWindows()
     Check(#shelled == 1, "a window is skinned once")
     local bank = Frame("GuildBankFrame")

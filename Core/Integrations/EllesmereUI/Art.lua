@@ -48,7 +48,10 @@ end
 
 local function KeepHidden(tex, alpha)
     local rec = records[tex]
-    if rec and rec.held and alpha ~= HIDDEN and On() then tex:SetAlpha(HIDDEN) end
+    if rec and rec.held and alpha ~= HIDDEN and On() then
+        rec.alpha = alpha
+        tex:SetAlpha(HIDDEN)
+    end
 end
 
 local function Hold(tex, rec, on)

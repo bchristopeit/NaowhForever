@@ -14,7 +14,6 @@ local WINDOWS = {
 }
 local CLOSE_SUFFIX, TITLE_SUFFIX = "CloseButton", "TitleText"
 local WIDGET_DEPTH = 3
-local MIN_BUTTON_WIDTH = 40
 
 local wanted = {}
 for _, name in ipairs(WINDOWS) do wanted[name] = true end
@@ -35,10 +34,8 @@ local function Widgets(S, frame, depth)
             local kind = child:GetObjectType()
             if kind == "EditBox" then
                 S.EditBox(child)
-            elseif kind == "Button" then
-                local label = child.GetFontString and child:GetFontString()
-                local text = label and label:GetText()
-                if text and text ~= "" and child:GetWidth() >= MIN_BUTTON_WIDTH then S.Button(child) end
+            elseif kind == "Button" and child.Left and child.Middle and child.Right and not child.TabTextures then
+                S.Button(child)
             end
             Widgets(S, child, depth + 1)
         end
